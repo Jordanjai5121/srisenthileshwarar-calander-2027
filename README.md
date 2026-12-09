@@ -1,21 +1,23 @@
-# Sri Senthileswarar Peedam – 2027 Devotional Calendar
+# Sri Senthileswarar 2027 Calendar
 
-Tamil-first Expo + React Native + TypeScript app for **அருள்மிகு ஸ்ரீ செந்திலேஸ்வரர் பீடம்**, சிவதேசம்.
+Expo SDK 54 · Expo Router · React Native · TypeScript · Supabase.
 
-## Stack
-- Expo SDK 54, Expo Router, React Native and TypeScript
-- Supabase Auth, Postgres, RLS and Storage
-- Tamil-first UI with English support planned
-
-## Run locally
-1. Install Node.js LTS.
-2. Copy `.env.example` to `.env` and add the Supabase project URL and publishable/anon key.
+## Local setup
+1. Copy `.env.example` to `.env`.
+2. Set `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the Supabase project Connect panel.
 3. Run `npm install` and `npx expo start`.
 
-Never put a Supabase service-role key in the app. Admin privileges are checked against `admin_profiles` and enforced by RLS.
+Only a Supabase publishable key belongs in the client. Never expose a service-role or secret key.
 
-## Content integrity
-Panchangam times, tithi transitions, festivals and Tamil calendar details must come from temple-approved source material and be checked for சிவதேசம். Placeholder screens intentionally do not invent calendar data.
+## Admin workspace
+Sign in at `/admin/login`. Active admin roles are checked against `public.admin_profiles`; Supabase RLS enforces writes.
 
-## First milestone
-Mobile app shell, devotional home screen, feature navigation, Supabase client and protected admin sign-in/dashboard foundation. Admin content CRUD, source data ingestion, offline cache, push notifications and release QA remain future milestones.
+Admin CRUD currently includes:
+- Calendar days + daily Panchangam (Tamil date, holidays, sunrise/sunset, Rahu Kalam, Yamagandam, Kuligai, Nalla Neram, tithi, nakshatra).
+- Temple events.
+- Announcements.
+- Devotional songs.
+
+New calendar, event and announcement records remain unpublished unless explicitly published. Verify Panchangam and observances against temple-approved Sivadesam source material before publication. Announcement push preference is stored only; server-side push delivery is not deployed yet.
+
+Temple Gallery upload is the next sub-milestone and will use the private Storage bucket.

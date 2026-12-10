@@ -1,15 +1,39 @@
 {
   "expo": {
     "name": "Sri Senthileswarar Calendar",
-    "slug": "sri-senthileswarar-calendar",
+    "slug": "jaisrirams-project",
     "scheme": "senthileswarar",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
-    "plugins": ["expo-router", "expo-secure-store"],
-    "experiments": { "typedRoutes": true },
-    "ios": { "supportsTablet": true, "bundleIdentifier": "in.srisenthileswarar.calendar" },
-    "android": { "package": "in.srisenthileswarar.calendar", "adaptiveIcon": { "backgroundColor": "#FFF8E8" } }
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "in.srisenthileswarar.calendar"
+    },
+    "android": {
+      "package": "in.srisenthileswarar.calendar",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFF8E8"
+      }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "c6bd548f-cb8e-4cd6-96c9-62800a1eafa2"
+      }
+    },
+    "owner": "jaisriramdjs-team"
   }
 }

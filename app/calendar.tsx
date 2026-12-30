@@ -137,9 +137,7 @@ export default function Calendar() {
         <View style={s.infoRow}><Text style={s.infoLabel}>ராகு காலம் · Rahu Kalam</Text><Text style={s.infoValue}>{time(selectedDay?.rahu_start)}{selectedDay?.rahu_end ? ` – ${time(selectedDay.rahu_end)}` : ''}</Text></View>
         <View style={s.infoRow}><Text style={s.infoLabel}>எமகண்டம் · Yamagandam</Text><Text style={s.infoValue}>{time(selectedDay?.yama_start)}{selectedDay?.yama_end ? ` – ${time(selectedDay.yama_end)}` : ''}</Text></View>
         <View style={s.infoRow}><Text style={s.infoLabel}>குளிகை · Kuligai</Text><Text style={s.infoValue}>{time(selectedDay?.gulikai_start)}{selectedDay?.gulikai_end ? ` – ${time(selectedDay.gulikai_end)}` : ''}</Text></View>
-        <View style={s.caution}><Text style={s.cautionText}>குறிப்பு: திதி / நட்சத்திரம் வழங்கப்பட்ட சென்னை திருக்கணிதப் பஞ்சாங்கத்தின் சூரிய உதயக் குறிப்பை அடிப்படையாகக் கொண்டவை. நேரங்கள் கணிக்கப்பட்டவை; கோயிலின் துல்லியமான இடத்துடன் இறுதிச் சரிபார்ப்பு தேவை. நல்ல நேரம் மற்றும் அரசு விடுமுறை பட்டியல் மூலத்தில் இல்லாததால் சேர்க்கப்படவில்லை.</Text></View>
       </View>}
-      <Text style={s.source}>Source: 2027 திருக்கணிதத் தமிழ் பஞ்சாங்கம் · Chennai reference. Data is shown as published in the temple calendar database.</Text>
     </ScrollView>
   );
 }

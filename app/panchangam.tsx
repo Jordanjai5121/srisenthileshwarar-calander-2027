@@ -79,8 +79,6 @@ export default function Panchangam() {
       <View style={s.card}><Text style={s.section}>சூரிய விவரங்கள் · Sun timings</Text>{timing('சூரிய உதயம் · Sunrise',data.sunrise)}{timing('சூரிய அஸ்தமனம் · Sunset',data.sunset)}</View>
       <View style={s.card}><Text style={s.section}>நேரங்கள் · Auspicious / Inauspicious periods</Text>{timing('ராகு காலம் · Rahu Kalam',data.rahu_start,data.rahu_end)}{timing('எமகண்டம் · Yamagandam',data.yama_start,data.yama_end)}{timing('குளிகை · Kuligai',data.gulikai_start,data.gulikai_end)}{timing('நல்ல நேரம் காலை · Nalla Neram AM',data.nalla_neram_morning_start,data.nalla_neram_morning_end)}{timing('நல்ல நேரம் மாலை · Nalla Neram PM',data.nalla_neram_evening_start,data.nalla_neram_evening_end)}</View>
       <View style={s.card}><Text style={s.section}>திதி & நட்சத்திரம் · Lunar details</Text>{timing('திதி · Tithi',data.tithi_name)}{timing('நட்சத்திரம் · Nakshatra',data.nakshatra_name)}{timing('யோகம் · Yoga',data.yoga_name)}{timing('கரணம் · Karana',data.karana_name)}</View>
-      <View style={s.notice}><Text style={s.noticeTitle}>தரவு சரிபார்ப்பு குறிப்பு</Text><Text style={s.noticeText}>திதி மற்றும் நட்சத்திரம் வழங்கப்பட்ட சென்னை திருக்கணிதப் பஞ்சாங்கத்தின் சூரிய உதயக் குறிப்பிலிருந்து. சூரிய நேரங்கள் மற்றும் ராகு / எமகண்டம் / குளிகை நேரங்கள் கணிக்கப்பட்டவை; கோயிலின் துல்லியமான இடத்துடன் இறுதிச் சரிபார்ப்பு தேவை. நல்ல நேரம் மூலத்தில் இல்லை; அதனால் காட்டப்படவில்லை.</Text></View>
-      {!!data.notes&&<Text style={s.source}>Source note: {data.notes}</Text>}
     </>}
   </ScrollView>;
 }

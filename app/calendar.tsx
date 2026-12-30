@@ -137,6 +137,8 @@ export default function Calendar() {
         <View style={s.infoRow}><Text style={s.infoLabel}>ராகு காலம் · Rahu Kalam</Text><Text style={s.infoValue}>{time(selectedDay?.rahu_start)}{selectedDay?.rahu_end ? ` – ${time(selectedDay.rahu_end)}` : ''}</Text></View>
         <View style={s.infoRow}><Text style={s.infoLabel}>எமகண்டம் · Yamagandam</Text><Text style={s.infoValue}>{time(selectedDay?.yama_start)}{selectedDay?.yama_end ? ` – ${time(selectedDay.yama_end)}` : ''}</Text></View>
         <View style={s.infoRow}><Text style={s.infoLabel}>குளிகை · Kuligai</Text><Text style={s.infoValue}>{time(selectedDay?.gulikai_start)}{selectedDay?.gulikai_end ? ` – ${time(selectedDay.gulikai_end)}` : ''}</Text></View>
+        <View style={s.infoRow}><Text style={s.infoLabel}>நல்ல நேரம் காலை · Nalla Neram AM</Text><Text style={s.infoValue}>{time(selectedDay?.nalla_neram_morning_start)}{selectedDay?.nalla_neram_morning_end ? ` – ${time(selectedDay.nalla_neram_morning_end)}` : ''}</Text></View>
+        <View style={s.infoRow}><Text style={s.infoLabel}>நல்ல நேரம் மாலை · Nalla Neram PM</Text><Text style={s.infoValue}>{time(selectedDay?.nalla_neram_evening_start)}{selectedDay?.nalla_neram_evening_end ? ` – ${time(selectedDay.nalla_neram_evening_end)}` : ''}</Text></View>
       </View>}
     </ScrollView>
   );

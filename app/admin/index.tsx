@@ -7,7 +7,7 @@ const modules = [
  {icon:'📅',title:'Calendar & Panchangam',desc:'Tamil dates, festivals and daily timings',route:'calendar',table:'calendar_days'},
  {icon:'🛕',title:'Temple Events',desc:'Pooja, Pradosham, festivals and utsavams',route:'events',table:'temple_events'},
  {icon:'📢',title:'Announcements',desc:'Prepare and publish temple notices',route:'announcements',table:'announcements'},
- {icon:'🎵',title:'Devotional Songs',desc:'Devaram, Thiruvasagam and Thirumurai',route:'songs',table:'devotional_songs'},
+ {icon:'🎵',title:'Shivan Songs',desc:'Shivan songs',route:'songs',table:'devotional_songs'},
 ];
 export default function Admin(){
  const [role,setRole]=useState(''); const [email,setEmail]=useState(''); const [counts,setCounts]=useState<Record<string,number>>({}); const [loading,setLoading]=useState(true);

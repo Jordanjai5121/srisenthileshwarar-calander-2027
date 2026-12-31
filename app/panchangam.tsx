@@ -68,7 +68,7 @@ export default function Panchangam() {
   );
 
   return <ScrollView style={s.page} contentContainerStyle={s.body}>
-    <Pressable onPress={()=>router.back()}><Text style={s.back}>← முகப்பு / Home</Text></Pressable>
+    <Pressable onPress={()=>router.replace('/')}><Text style={s.back}>← முகப்பு / Home</Text></Pressable>
     <Text style={s.title}>தினசரி பஞ்சாங்கம்</Text>
     <Text style={s.subtitle}>Daily Panchangam · சிவதேசம்</Text>
     <View style={s.dateCard}>

@@ -98,7 +98,7 @@ export default function Calendar() {
 
   return (
     <ScrollView style={s.page} contentContainerStyle={s.body}>
-      <Pressable onPress={() => router.back()}><Text style={s.back}>← முகப்பு / Home</Text></Pressable>
+      <Pressable onPress={() => router.replace('/')}><Text style={s.back}>← முகப்பு / Home</Text></Pressable>
       <Text style={s.title}>2027 நாள்காட்டி</Text>
       <Text style={s.subtitle}>Tamil & English Calendar · சிவதேசம்</Text>
 

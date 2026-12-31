@@ -3,6 +3,7 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from
 import { router } from 'expo-router';
 import { supabase } from '../lib/supabase';
 import { WEEKDAYS_TA_FULL, formatTime12, gowriNallaNeram, nokkuNaal, soolam } from '../lib/panchangamTime';
+import { specialDayFor } from '../lib/specialDays';
 
 type CalendarDay = {
   calendar_date: string;
@@ -113,11 +114,11 @@ export default function Calendar() {
       <View style={s.grid}>
         {cells.map(cell => cell.blank
           ? <View key={cell.key} style={s.blankCell} />
-          : <Pressable key={cell.key} style={[s.dayCell, selected === cell.key && s.daySelected]} onPress={() => setSelected(cell.key)}>
-              <Text style={[s.dayNumber, selected === cell.key && s.selectedText]}>{cell.day}</Text>
+          : (() => { const special = specialDayFor(cell.key, days[cell.key]?.tithi_name, days[cell.key]?.festival_summary); return <Pressable key={cell.key} style={[s.dayCell, selected === cell.key && s.daySelected]} onPress={() => setSelected(cell.key)}>
+              <Text style={[s.dayNumber, special.isGovtHoliday && s.holidayNumber, selected === cell.key && s.selectedText]}>{cell.day}</Text>
               {!!days[cell.key]?.tamil_day && <Text numberOfLines={1} style={[s.tamilDay, selected === cell.key && s.selectedSub]}>{days[cell.key]?.tamil_day}</Text>}
-              {!!days[cell.key]?.festival_summary && <View style={[s.dot, selected === cell.key && s.dotSelected]} />}
-            </Pressable>
+              {special.names.length > 0 && <View style={[s.dot, special.isGovtHoliday && s.dotHoliday, selected === cell.key && s.dotSelected]} />}
+            </Pressable>; })()
         )}
       </View>
 
@@ -128,8 +129,7 @@ export default function Calendar() {
         <Text style={s.detailEyebrow}>SELECTED DATE · தேர்ந்தெடுத்த நாள்</Text>
         <Text style={s.detailDate}>{dateText}</Text>
         <Text style={s.tamilDate}>{selectedDay?.tamil_date_label || 'தமிழ் தேதி பதிவு செய்யப்படவில்லை'}</Text>
-        {!!selectedDay?.festival_summary && <View style={s.festival}><Text style={s.festivalLabel}>சிறப்பு நாள் / Festival</Text><Text style={s.festivalText}>{selectedDay.festival_summary}</Text></View>}
-        {selectedDay?.is_government_holiday && <Text style={s.holiday}>அரசு விடுமுறை · {selectedDay.holiday_name || 'Government holiday'}</Text>}
+        {(() => { const special = specialDayFor(selected, selectedDay?.tithi_name, selectedDay?.festival_summary); const names = [...special.names]; if (selectedDay?.is_government_holiday && selectedDay.holiday_name && !names.some(n => n.includes(selectedDay.holiday_name!))) names.push(`அரசு விடுமுறை · ${selectedDay.holiday_name}`); return names.length > 0 ? <View style={s.festival}><Text style={s.festivalLabel}>சிறப்பு நாள் / Special Day</Text>{names.map(n => <Text key={n} style={s.festivalText}>{n}</Text>)}</View> : null; })()}
         <Text style={s.section}>பஞ்சாங்க விவரங்கள் · Panchangam</Text>
         <View style={s.infoRow}><Text style={s.infoLabel}>திதி · Tithi</Text><Text style={s.infoValue}>{selectedDay?.tithi_name || '—'}</Text></View>
         <View style={s.infoRow}><Text style={s.infoLabel}>நட்சத்திரம் · Nakshatra</Text><Text style={s.infoValue}>{selectedDay?.nakshatra_name || '—'}</Text></View>
@@ -156,7 +156,7 @@ const s = StyleSheet.create({
   monthButton:{width:42,height:42,alignItems:'center',justifyContent:'center',backgroundColor:'#385346',borderRadius:12},monthArrow:{fontSize:30,color:'#F4D99C',lineHeight:34},
   monthHeading:{alignItems:'center'},monthTa:{fontSize:18,fontWeight:'900',color:'#FFF4DE'},monthEn:{fontSize:11,color:'#D8C8A7',marginTop:2},
   weekRow:{flexDirection:'row',marginBottom:5},weekCell:{width:'14.2857%',alignItems:'center',paddingVertical:5},weekTa:{fontSize:12,fontWeight:'900',color:'#8B6B3D'},weekEn:{fontSize:9,color:'#9A8B76'},sunday:{color:'#B45A4C'},
-  grid:{flexDirection:'row',flexWrap:'wrap'},blankCell:{width:'14.2857%',height:61},dayCell:{width:'14.2857%',height:61,marginBottom:3,borderWidth:1,borderColor:'#EFE4D2',borderRadius:8,alignItems:'center',justifyContent:'center',backgroundColor:'#FFF',position:'relative'},daySelected:{backgroundColor:'#243A32',borderColor:'#243A32'},dayNumber:{fontSize:15,fontWeight:'800',color:'#293D34'},selectedText:{color:'#FFF4DE'},tamilDay:{fontSize:9,color:'#A27A3F',marginTop:1},selectedSub:{color:'#E8C77F'},dot:{position:'absolute',bottom:4,width:5,height:5,borderRadius:4,backgroundColor:'#B58A4A'},dotSelected:{backgroundColor:'#F4D99C'},
+  grid:{flexDirection:'row',flexWrap:'wrap'},blankCell:{width:'14.2857%',height:61},dayCell:{width:'14.2857%',height:61,marginBottom:3,borderWidth:1,borderColor:'#EFE4D2',borderRadius:8,alignItems:'center',justifyContent:'center',backgroundColor:'#FFF',position:'relative'},daySelected:{backgroundColor:'#243A32',borderColor:'#243A32'},dayNumber:{fontSize:15,fontWeight:'800',color:'#293D34'},selectedText:{color:'#FFF4DE'},tamilDay:{fontSize:9,color:'#A27A3F',marginTop:1},selectedSub:{color:'#E8C77F'},dot:{position:'absolute',bottom:4,width:5,height:5,borderRadius:4,backgroundColor:'#B58A4A'},dotSelected:{backgroundColor:'#F4D99C'},holidayNumber:{color:'#B03A2E'},dotHoliday:{backgroundColor:'#B03A2E'},
   loading:{padding:22,alignItems:'center',gap:9},muted:{color:'#887D6D',fontSize:12},error:{padding:16,backgroundColor:'#FBE8E3',borderRadius:12,marginTop:14},errorTitle:{fontWeight:'900',color:'#9B3D32'},errorText:{color:'#79463E',fontSize:12,marginTop:5},retry:{color:'#8B4B25',fontWeight:'900',marginTop:10},
   detail:{backgroundColor:'#FFF',borderRadius:18,padding:17,marginTop:16,borderWidth:1,borderColor:'#EFE4D2'},detailEyebrow:{fontSize:9,fontWeight:'900',letterSpacing:1.3,color:'#A27A3F'},detailDate:{fontSize:20,fontWeight:'900',color:'#243A32',marginTop:8},tamilDate:{fontSize:16,fontWeight:'800',color:'#A27A3F',marginTop:4},festival:{backgroundColor:'#F7F0DF',borderRadius:11,padding:12,marginTop:13},festivalLabel:{fontSize:10,fontWeight:'900',color:'#987544'},festivalText:{fontSize:14,fontWeight:'800',color:'#5B3825',marginTop:4},holiday:{color:'#9B3D32',fontWeight:'800',marginTop:10},section:{fontSize:15,fontWeight:'900',color:'#243A32',marginTop:18,marginBottom:7},infoRow:{flexDirection:'row',justifyContent:'space-between',gap:12,paddingVertical:9,borderBottomWidth:1,borderBottomColor:'#F0E9DD'},infoLabel:{fontSize:12,color:'#766D5F',flex:1.15},infoValue:{fontSize:12,color:'#263D34',fontWeight:'800',textAlign:'right',flex:1},caution:{backgroundColor:'#F7F0DF',padding:12,borderRadius:10,marginTop:14},cautionText:{fontSize:11,lineHeight:18,color:'#745B30'},source:{fontSize:10,color:'#9A8B76',lineHeight:16,marginTop:14},
 });

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { supabase } from '../lib/supabase';
-import { WEEKDAYS_TA_FULL, formatTime12, gowriNallaNeram, nokkuNaal, soolam } from '../lib/panchangamTime';
+import { WEEKDAYS_TA_FULL, formatTime12, gowriNallaNeram, nokkuNaal, normalizePanchangamRow, soolam } from '../lib/panchangamTime';
 import { specialDayFor } from '../lib/specialDays';
 
 type CalendarDay = {
@@ -67,7 +67,7 @@ export default function Calendar() {
       if (panchangamResult.error) throw panchangamResult.error;
       const merged: Record<string, DayInfo> = {};
       (calendarResult.data ?? []).forEach((row: any) => { merged[row.calendar_date] = row as CalendarDay; });
-      (panchangamResult.data ?? []).forEach((row: any) => { merged[row.calendar_date] = { ...merged[row.calendar_date], ...row } as DayInfo; });
+      (panchangamResult.data ?? []).forEach((row: any) => { const fixed = normalizePanchangamRow(row); merged[fixed.calendar_date] = { ...merged[fixed.calendar_date], ...fixed } as DayInfo; });
       setDays(merged);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Unable to load calendar data.');

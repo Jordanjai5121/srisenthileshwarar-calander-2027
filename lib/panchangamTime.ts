@@ -69,3 +69,36 @@ const SOOLAM = [
 export function soolam(date: Date): string {
   return SOOLAM[date.getDay()];
 }
+
+// Stored-data repair: in daily_panchangam, every Pournami row of 2027 was
+// saved with the tithi word split across two fields (tithi_name = 'பௌ',
+// nakshatra_name = 'ர்ணமி'), overwriting the real nakshatra. The true
+// nakshatra for each such date is recovered below; each value matches both
+// the neighbouring days' nakshatra sequence and the first token of that
+// date's festival_summary in calendar_days. If the database rows are later
+// corrected, this normalization becomes a no-op.
+const POURNAMI_NAKSHATRA_2027: Record<string, string> = {
+  '2027-01-22': 'புனர்பூசம்',
+  '2027-03-22': 'உத்திரம்',
+  '2027-04-20': 'சித்திரை',
+  '2027-05-20': 'விசாகம்',
+  '2027-06-18': 'கேட்டை',
+  '2027-06-19': 'மூலம்',
+  '2027-07-18': 'பூராடம்',
+  '2027-08-17': 'அவிட்டம்',
+  '2027-09-15': 'சதயம்',
+  '2027-10-15': 'ரேவதி',
+  '2027-11-14': 'பரணி',
+  '2027-12-13': 'ரோகிணி',
+};
+
+export function normalizePanchangamRow<T extends { calendar_date: string; tithi_name?: string | null; nakshatra_name?: string | null }>(row: T): T {
+  if (row.tithi_name?.trim() === 'பௌ' && row.nakshatra_name?.trim() === 'ர்ணமி') {
+    return {
+      ...row,
+      tithi_name: 'பௌர்ணமி',
+      nakshatra_name: POURNAMI_NAKSHATRA_2027[row.calendar_date] ?? row.nakshatra_name,
+    };
+  }
+  return row;
+}

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { supabase } from '../lib/supabase';
-import { WEEKDAYS_TA_FULL, formatTime12, gowriNallaNeram, nokkuNaal, soolam } from '../lib/panchangamTime';
+import { WEEKDAYS_TA_FULL, formatTime12, gowriNallaNeram, nokkuNaal, normalizePanchangamRow, soolam } from '../lib/panchangamTime';
 
 type Panchangam = {
   calendar_date: string;
@@ -49,7 +49,7 @@ export default function Panchangam() {
       ]);
       if(p.error) throw p.error;
       if(c.error) throw c.error;
-      setData(p.data as Panchangam|null);
+      setData(p.data ? normalizePanchangamRow(p.data as Panchangam) : null);
       setDay(c.data as CalendarDay|null);
     } catch(e) {
       setError(e instanceof Error?e.message:'Unable to load Panchangam.');

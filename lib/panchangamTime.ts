@@ -1,3 +1,5 @@
+import { YOGA_KARANA_2027 } from './yogaKarana2027';
+
 // Full Tamil weekday names (Sunday first), for headings and detail cards.
 export const WEEKDAYS_TA_FULL = ['ஞாயிறு', 'திங்கள்', 'செவ்வாய்', 'புதன்', 'வியாழன்', 'வெள்ளி', 'சனி'];
 
@@ -92,13 +94,26 @@ const POURNAMI_NAKSHATRA_2027: Record<string, string> = {
   '2027-12-13': 'ரோகிணி',
 };
 
-export function normalizePanchangamRow<T extends { calendar_date: string; tithi_name?: string | null; nakshatra_name?: string | null }>(row: T): T {
+export function normalizePanchangamRow<T extends { calendar_date: string; tithi_name?: string | null; nakshatra_name?: string | null; yoga_name?: string | null; karana_name?: string | null }>(row: T): T {
+  let fixed = row;
   if (row.tithi_name?.trim() === 'பௌ' && row.nakshatra_name?.trim() === 'ர்ணமி') {
-    return {
-      ...row,
+    fixed = {
+      ...fixed,
       tithi_name: 'பௌர்ணமி',
       nakshatra_name: POURNAMI_NAKSHATRA_2027[row.calendar_date] ?? row.nakshatra_name,
     };
   }
-  return row;
+  // yoga_name / karana_name are empty in daily_panchangam for all of 2027;
+  // fill from the computed sunrise values (see lib/yogaKarana2027.ts).
+  if (!fixed.yoga_name || !fixed.karana_name) {
+    const computed = YOGA_KARANA_2027[row.calendar_date];
+    if (computed) {
+      fixed = {
+        ...fixed,
+        yoga_name: fixed.yoga_name || computed[0],
+        karana_name: fixed.karana_name || computed[1],
+      };
+    }
+  }
+  return fixed;
 }

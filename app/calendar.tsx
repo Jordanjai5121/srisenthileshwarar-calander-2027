@@ -135,6 +135,8 @@ export default function Calendar() {
         <View style={s.infoRow}><Text style={s.infoLabel}>நட்சத்திரம் · Nakshatra</Text><Text style={s.infoValue}>{selectedDay?.nakshatra_name || '—'}</Text></View>
         <View style={s.infoRow}><Text style={s.infoLabel}>நோக்கு நாள் · Nokku Naal</Text><Text style={s.infoValue}>{nokkuNaal(selectedDay?.nakshatra_name)}</Text></View>
         <View style={s.infoRow}><Text style={s.infoLabel}>சூலம் · Soolam</Text><Text style={s.infoValue}>{soolam(selectedDate)}</Text></View>
+        <View style={s.infoRow}><Text style={s.infoLabel}>யோகம் · Yoga</Text><Text style={s.infoValue}>{selectedDay?.yoga_name || '—'}</Text></View>
+        <View style={s.infoRow}><Text style={s.infoLabel}>கரணம் · Karana</Text><Text style={s.infoValue}>{selectedDay?.karana_name || '—'}</Text></View>
         <View style={s.infoRow}><Text style={s.infoLabel}>சூரிய உதயம் · Sunrise</Text><Text style={s.infoValue}>{time(selectedDay?.sunrise) || '—'}</Text></View>
         <View style={s.infoRow}><Text style={s.infoLabel}>சூரிய அஸ்தமனம் · Sunset</Text><Text style={s.infoValue}>{time(selectedDay?.sunset) || '—'}</Text></View>
         <View style={s.infoRow}><Text style={s.infoLabel}>ராகு காலம் · Rahu Kalam</Text><Text style={s.infoValue}>{time(selectedDay?.rahu_start)}{selectedDay?.rahu_end ? ` – ${time(selectedDay.rahu_end)}` : ''}</Text></View>

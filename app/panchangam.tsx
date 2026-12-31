@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { supabase } from '../lib/supabase';
+import { WEEKDAYS_TA_FULL, formatTime12, gowriNallaNeram, nokkuNaal, soolam } from '../lib/panchangamTime';
 
 type Panchangam = {
   calendar_date: string;
@@ -26,8 +27,8 @@ type Panchangam = {
 type CalendarDay = { tamil_date_label: string | null; festival_summary: string | null; weekday_ta: string | null };
 const pad = (n:number) => String(n).padStart(2,'0');
 const keyFor = (d:Date) => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-const fmt = (v?:string|null) => v ? v.slice(0,5) : '—';
-const WEEKDAYS = ['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி'];
+const fmt = (v?:string|null) => v ? formatTime12(v) : '—';
+const WEEKDAYS = WEEKDAYS_TA_FULL;
 const MONTHS = ['ஜனவரி','பிப்ரவரி','மார்ச்','ஏப்ரல்','மே','ஜூன்','ஜூலை','ஆகஸ்ட்','செப்டம்பர்','அக்டோபர்','நவம்பர்','டிசம்பர்'];
 
 export default function Panchangam() {
@@ -62,6 +63,9 @@ export default function Panchangam() {
   const timing=(label:string,start?:string|null,end?:string|null)=>(
     <View style={s.row} key={label}><Text style={s.label}>{label}</Text><Text style={s.value}>{start?fmt(start):'—'}{end? ` – ${fmt(end)}`:''}</Text></View>
   );
+  const textRow=(label:string,value?:string|null)=>(
+    <View style={s.row} key={label}><Text style={s.label}>{label}</Text><Text style={s.value}>{value||'—'}</Text></View>
+  );
 
   return <ScrollView style={s.page} contentContainerStyle={s.body}>
     <Pressable onPress={()=>router.back()}><Text style={s.back}>← முகப்பு / Home</Text></Pressable>
@@ -77,8 +81,8 @@ export default function Panchangam() {
     {!loading&&!error&&data&&<>
       {!!day?.festival_summary&&<View style={s.festival}><Text style={s.festivalLabel}>இன்றைய சிறப்பு நாள்</Text><Text style={s.festivalText}>{day.festival_summary}</Text></View>}
       <View style={s.card}><Text style={s.section}>சூரிய விவரங்கள் · Sun timings</Text>{timing('சூரிய உதயம் · Sunrise',data.sunrise)}{timing('சூரிய அஸ்தமனம் · Sunset',data.sunset)}</View>
-      <View style={s.card}><Text style={s.section}>நேரங்கள் · Auspicious / Inauspicious periods</Text>{timing('ராகு காலம் · Rahu Kalam',data.rahu_start,data.rahu_end)}{timing('எமகண்டம் · Yamagandam',data.yama_start,data.yama_end)}{timing('குளிகை · Kuligai',data.gulikai_start,data.gulikai_end)}{timing('நல்ல நேரம் காலை · Nalla Neram AM',data.nalla_neram_morning_start,data.nalla_neram_morning_end)}{timing('நல்ல நேரம் மாலை · Nalla Neram PM',data.nalla_neram_evening_start,data.nalla_neram_evening_end)}</View>
-      <View style={s.card}><Text style={s.section}>திதி & நட்சத்திரம் · Lunar details</Text>{timing('திதி · Tithi',data.tithi_name)}{timing('நட்சத்திரம் · Nakshatra',data.nakshatra_name)}{timing('யோகம் · Yoga',data.yoga_name)}{timing('கரணம் · Karana',data.karana_name)}</View>
+      <View style={s.card}><Text style={s.section}>நேரங்கள் · Auspicious / Inauspicious periods</Text>{timing('ராகு காலம் · Rahu Kalam',data.rahu_start,data.rahu_end)}{timing('எமகண்டம் · Yamagandam',data.yama_start,data.yama_end)}{timing('குளிகை · Kuligai',data.gulikai_start,data.gulikai_end)}{timing('நல்ல நேரம் காலை · Nalla Neram AM',data.nalla_neram_morning_start,data.nalla_neram_morning_end)}{timing('நல்ல நேரம் மாலை · Nalla Neram PM',data.nalla_neram_evening_start,data.nalla_neram_evening_end)}{textRow('கௌரி நல்ல நேரம் காலை · Gowri Nalla Neram AM',gowriNallaNeram(date).am)}{textRow('கௌரி நல்ல நேரம் மாலை · Gowri Nalla Neram PM',gowriNallaNeram(date).pm)}</View>
+      <View style={s.card}><Text style={s.section}>திதி & நட்சத்திரம் · Lunar details</Text>{textRow('திதி · Tithi',data.tithi_name)}{textRow('நட்சத்திரம் · Nakshatra',data.nakshatra_name)}{textRow('நோக்கு நாள் · Nokku Naal',nokkuNaal(data.nakshatra_name))}{textRow('சூலம் · Soolam',soolam(date))}{textRow('யோகம் · Yoga',data.yoga_name)}{textRow('கரணம் · Karana',data.karana_name)}</View>
     </>}
   </ScrollView>;
 }
@@ -86,7 +90,7 @@ export default function Panchangam() {
 const s=StyleSheet.create({
   page:{flex:1,backgroundColor:'#FFF9EF'},body:{padding:20,paddingTop:54,paddingBottom:42},back:{color:'#8B6B3D',fontWeight:'800',marginBottom:18},title:{fontSize:26,fontWeight:'900',color:'#243A32'},subtitle:{fontSize:13,color:'#A27A3F',marginTop:5,marginBottom:20},
   dateCard:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',backgroundColor:'#243A32',borderRadius:16,padding:12},arrowButton:{width:40,height:40,borderRadius:12,backgroundColor:'#385346',alignItems:'center',justifyContent:'center'},arrow:{fontSize:29,color:'#F4D99C',lineHeight:33},dateCenter:{flex:1,alignItems:'center',paddingHorizontal:5},dateText:{fontSize:14,fontWeight:'900',color:'#FFF4DE',textAlign:'center'},dateSub:{fontSize:12,color:'#E8C77F',marginTop:5},
-  card:{backgroundColor:'#FFF',borderRadius:16,padding:16,marginTop:14,borderWidth:1,borderColor:'#EFE4D2'},section:{fontSize:15,fontWeight:'900',color:'#243A32',marginBottom:7},row:{flexDirection:'row',justifyContent:'space-between',gap:10,paddingVertical:10,borderBottomWidth:1,borderBottomColor:'#F0E9DD'},label:{fontSize:12,color:'#766D5F',flex:1},value:{fontSize:13,color:'#263D34',fontWeight:'900',textAlign:'right',flex:1},
+  card:{backgroundColor:'#FFF',borderRadius:16,padding:16,marginTop:14,borderWidth:1,borderColor:'#EFE4D2'},section:{fontSize:15,fontWeight:'900',color:'#243A32',marginBottom:7},row:{flexDirection:'row',justifyContent:'space-between',gap:10,paddingVertical:10,borderBottomWidth:1,borderBottomColor:'#F0E9DD'},label:{fontSize:12,color:'#766D5F',flex:1.15},value:{fontSize:13,color:'#263D34',fontWeight:'900',textAlign:'right',flex:1},
   loading:{padding:28,alignItems:'center',gap:10},muted:{fontSize:12,color:'#887D6D'},empty:{padding:24,marginTop:14,backgroundColor:'#FFF',borderRadius:14,alignItems:'center'},emptyTitle:{fontWeight:'900',color:'#243A32',marginBottom:6},
   festival:{backgroundColor:'#F7F0DF',borderRadius:13,padding:14,marginTop:14},festivalLabel:{fontSize:10,fontWeight:'900',color:'#987544'},festivalText:{fontSize:15,fontWeight:'900',color:'#5B3825',marginTop:4},
   notice:{backgroundColor:'#F7F0DF',borderRadius:13,padding:14,marginTop:14},noticeTitle:{fontSize:12,fontWeight:'900',color:'#745B30',marginBottom:6},noticeText:{fontSize:11,color:'#745B30',lineHeight:18},source:{fontSize:10,color:'#9A8B76',lineHeight:16,marginTop:12},
